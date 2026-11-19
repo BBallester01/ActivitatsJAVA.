@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class repasJAVA {
 
     static void main() {
@@ -52,6 +54,20 @@ public class repasJAVA {
 
         for (int a = 0, b = 10; a<5 && b>5; a++, b--){}
 
+        //instrucciones de sortida de bloc (continue,break)
+        //bucle amb continue, Imprimir: 0,1,2,3,4,_,6,7,8,9
+        for (int i = 0 ; i < 10 ; i++){
+            if(i==5){continue;}
+            System.out.println(i);
+
+        }
+        //bucle amb continue, Imprimir: 0,1,2,3,4
+        for (int i = 0 ; i < 10 ; i++){
+            if(i==5){break;}
+            System.out.println(i);
+
+        }
+
         // 8) Operacions amb Strings ( )
         nom = "Manacor";
         int llarg = nom.length();                  //  7
@@ -87,16 +103,49 @@ public class repasJAVA {
             for (int j=0 ; j<a[0].length; j++){
 
             }
+            // 10) Entrada de dades
+            Scanner input = new Scanner(System.in);
+            int numSencer = input.nextInt();
+            float numdecimal = input.nextFloat();
+            boolean varBooleana = input.nextBoolean();
+            String varString = input.next();
+            String linea = input.nextLine();
+            char varchar = input.next().charAt(0);
+
+            // 11) Sortida de dades (print,println,printf)
+            System.out.print("El teu nom és: "+ nom);
+            System.out.print("Misatgee amb salt de línea final.\n");
+            System.out.println("Misatgee amb salt de línea final.");
+
+            //printf utiliza simbols--> %d, %f, %s, %c, (\n) (\t) %n, %t.
+            System.out.printf("Missatge fometat amb %d",edat);
+            System.out.printf("Missatge fometat amb %s i %d",nom,edat);
+
+
+
+
+
         }
 
-
+        //Cridades a les funcions
         faCosa();
         int valorRetornat = retornaCosa();
+        funcioAmbParametres(edat,'a');
     }
-    // 10) Funcions (cridada, declaració, paràmetres, recutisves(v), recursives
+    // 12) Funcions (cridada, declaració, paràmetres, recutisves(v), recursives
     public static void faCosa() {}
     public static int retornaCosa () { return  0 ;}
-    public static void funcioAmbParametres (int patam, char param 2 ){}
+    public static void funcioAmbParametres (int param1, char param2 ){}
+    public static void funcioRecursiva1  (int pis){
+        if (pis == 0){
+            System.out.println("Arribada");  //CAS BASE (sense recursió)
+        }else {
+            System.out.println("Baixant ... ");
+            funcioRecursiva1(pis-1); // Recursivitat
+        }
+
+    }
+
 
 
 
