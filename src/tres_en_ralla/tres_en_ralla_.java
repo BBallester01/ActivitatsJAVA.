@@ -4,13 +4,16 @@ import java.util.Scanner;
 
 public class tres_en_ralla_ {
 
-    public enum VALOR {BUIDA, CERCLE,CREU}
-    public static VALOR [][] tauler;
+    public enum VALOR {BUIDA, CERCLE, CREU}
+
+    public static VALOR[][] tauler;
 
     public enum RESULTAT {EN_JOC, GUANYADOR_A, GUANYADOR_B, EMPAT}
+
     public static RESULTAT resultat;
 
     public enum TORN {JUGADOR_A, JUGADOR_B}
+
     public static TORN torn;
     public static int numTirades;
 
@@ -20,7 +23,7 @@ public class tres_en_ralla_ {
 
         inicialitzarPartida();
         mostrarTauler(tauler);
-        while (!partidaAcabada()){
+        while (!partidaAcabada()) {
             ferTirada(imput, torn, tauler);
             mostrarTauler(tauler);
             resultat = comprovaResultat(tauler);
@@ -29,41 +32,51 @@ public class tres_en_ralla_ {
 
         }
     }
-    public static void inicialitzarPartida(){
-        tauler=new VALOR[3][3];
-        for (int i=0; i < tauler.length; i++){
-            for (int j = 0;j<tauler[0].length;j++ ){
-                tauler [i][j] = VALOR.BUIDA;
+
+    public static void inicialitzarPartida() {
+        tauler = new VALOR[3][3];
+        for (int i = 0; i < tauler.length; i++) {
+            for (int j = 0; j < tauler[0].length; j++) {
+                tauler[i][j] = VALOR.BUIDA;
             }
+            resultat = RESULTAT.EN_JOC;
+            torn = TORN.JUGADOR_A;
+            numTirades = 0;
         }
-        resultat=RESULTAT.EN_JOC;
-        torn = TORN.JUGADOR_A;
-        numTirades = 0;
+
     }
-    public static void mostrarTauler(VALOR [][] T){
-        for (int i=0; i<T.length;i++){
-            for  (int j=0;j<T[0].length; j++){
+
+    public static void mostrarTauler(VALOR[][] t) {
+        for (int i = 0; i < t.length; i++) {
+            for (int j = 0; j < t[0].length; j++) {
                 System.out.print("|");
-                switch (T[i][j]){
-                    case BUIDA : System.out.print(" ");
-                    break;
-                    case CERCLE : System.out.print("O");
-                    break;
-                    case CREU : System.out.print("X");
-                    break;
+                switch (t[i][j]) {
+                    case BUIDA:
+                        System.out.print(" ");
+                        break;
+                    case CERCLE:
+                        System.out.print("O");
+                        break;
+                    case CREU:
+                        System.out.print("X");
+                        break;
                 }
-                if (j==T[0].length-1){
+                if (j == t[0].length - 1) {
                     System.out.print("|");
                 }
             }
             System.out.println();
         }
+    }
+
+    public static boolean partidaAcabada() {
+        return (numTirades == 9 || resultat != RESULTAT.EN_JOC);
 
     }
-    public static boolean partidaAcabada(){ return false;}
 
     public static void ferTirada(Scanner input, TORN torn,VALOR [][] T){
         int f,c;
+        System.out.println("JUGADOR: "+ torn);
         do {
             System.out.print("Indic la fila: ");
             f = input.nextInt();
@@ -84,9 +97,59 @@ public class tres_en_ralla_ {
 
     }
 
-    public static RESULTAT comprovaResultat(VALOR [][] t){return RESULTAT.EN_JOC;}
+    public static RESULTAT comprovaResultat(VALOR [][] t){
+        boolean guanyaF = false;
 
-    public static TORN cambiarTorn(TORN torn){ return TORN.JUGADOR_A;}
+        for (int f=0; f<t.length;f++) {
+            if (    t[f][0] == t[f][1] &&
+                    t[f][1] == t[f][2] &&
+                    t[f][0] != VALOR.BUIDA) {
+                guanyaF = true;
+            }
+        }
+        boolean guanyaC = false;
+
+        for (int c=0; c<t.length;c++) {
+            if (    t[0][c] == t[1][c] &&
+                    t[0][c] == t[2][c] &&
+                    t[0][c] != VALOR.BUIDA) {
+                guanyaC = true;
+            }
+        }
+
+        boolean guanyaDD = false;
+
+        if (    t[0][0] == t[1][1] &&
+                t[1][1] == t[2][2] &&
+                t[0][0] != VALOR.BUIDA) {
+            guanyaDD = true;
+        }
+
+        boolean guanyaDA = false;
+        if (    t[2][0] == t[1][1] &&
+                t[1][1] == t[0][2] &&
+                t[2][0] != VALOR.BUIDA) {
+            guanyaDD = true;
+        }
+
+
+
+
+        if (guanyaF || guanyaC || guanyaDD || guanyaDA) {
+            return (torn == TORN.JUGADOR_A) ? RESULTAT.GUANYADOR_A :RESULTAT.GUANYADOR_B;
+        }else {
+            return RESULTAT.EN_JOC;
+        }
+    }
+
+    public static TORN cambiarTorn(TORN torn) {
+        if (torn == TORN.JUGADOR_A) {
+            return TORN.JUGADOR_B;
+
+        } else {
+            return TORN.JUGADOR_A;
+        }
+    }
 
 
 
