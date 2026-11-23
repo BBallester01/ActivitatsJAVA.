@@ -10,6 +10,7 @@ public class ArraysPrimers {
     public static int [] arratPrimers(int q){ //q=quants
         int [] array = new int [q];
         int n = 2;
+
         int trobats = 0;
         while (trobats < q){
             while(!esPrimer(n)){
