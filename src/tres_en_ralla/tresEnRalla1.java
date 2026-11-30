@@ -173,6 +173,7 @@ public class tresEnRalla1 {
                 System.out.println("La partida acaba en EMPAT.");
             }
             else if(r== RESULTAT.GUANYADOR_A){
+
                 System.out.println("El guanyador de la partida és ");
 
             }

@@ -1,10 +1,8 @@
 package tres_en_ralla;
 
-import Arrays.Imprimir;
-
 import java.util.Scanner;
 
-public class tresEnRalla {
+public class tresEnRallaMillorat { //M1,M3,M5,M6, Millora Visual
 
         public enum VALOR {BUIDA, CERCLE, CREU};
         public static VALOR[][] tauler;
@@ -22,26 +20,22 @@ public class tresEnRalla {
 
             Scanner input = new Scanner(System.in);
 
-            System.out.println("Introdueix el nombre de Caselles (ex: 3x3): ");
+            System.out.print("-----------------------> Introdueix el nombre de Caselles (ex: 3x3): ");
             int D = input.nextInt();
             DIMENSIO = D;
 
-
-            System.out.println("Introdueix el nombre de Jugadors (Minim 2): ");
-            int n = input.nextInt();
-           String[] noms = new String[n];
-
-           for (int i = 0; i>=noms.length; i--){
-
-               System.out.println("Introdueix el nom del Jugador "+ i + " : ");
-               String J_S = input.next();
-               noms [i] = J_S;
-//canviarr
-
-           }
+            input.nextLine();
+            System.out.println();
 
 
-            Imprimir.Array(noms);
+               System.out.print("-----------------------> Introdueix el nom del Jugador A: ");
+               String nomA = input.nextLine();
+
+               System.out.println();
+
+               System.out.print("-----------------------> Introdueix el nom del Jugador B: ");
+               String nomB = input.nextLine();
+
 
 
             inicialitzaPartida();
@@ -52,7 +46,7 @@ public class tresEnRalla {
                 resultat = comprovaResultat(tauler);
                 torn = canviarTorn(torn);
             }
-            mostrarResultat(resultat);
+            mostrarResultat(resultat, nomA, nomB);
         }
 
         public static void inicialitzaPartida(){
@@ -63,25 +57,33 @@ public class tresEnRalla {
                 }
             }
             resultat = RESULTAT.EN_JOC;
-            torn = TORN.JUGADOR_A;
+            int n = (int)(Math.random() * 2) + 1;
+           if(n==1){
+               torn = TORN.JUGADOR_B;
+           }else{
+               torn = TORN.JUGADOR_A;
+           }
             numTirades = 0;
         }
 
         public static void mostrarTauler(VALOR[][] t){
+            System.out.print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
             for(int i=0; i<t.length; i++){
                 for(int j=0; j<t[0].length; j++){
-                    System.out.print("|");
+                    System.out.print("║");
                     switch(t[i][j]){
                         case BUIDA : System.out.print(" "); break;
-                        case CERCLE: System.out.print("O"); break;
-                        case CREU: System.out.print("X"); break;
+                        case CERCLE: System.out.print('\u25CB'); break;
+                        case CREU: System.out.print('\u2715'); break;
                     }
                     if(j == t[0].length-1){
-                        System.out.print("|");
+                        System.out.print("║");
                     }
                 }
                 System.out.println();
             }
+            System.out.print("\n\n\n\n\n\n\n\n\n\n\n\n");
+
         }
 
         public static boolean partidaAcabada(){
@@ -168,19 +170,23 @@ public class tresEnRalla {
             }
         }
 
-        public static void mostrarResultat(RESULTAT r){
+        public static void mostrarResultat(RESULTAT r,String nomA, String nomB){
             if(r == RESULTAT.EMPAT){
                 System.out.println("La partida acaba en EMPAT.");
             }
             else if(r== RESULTAT.GUANYADOR_A){
-                System.out.println("El guanyador de la partida és ");
+                System.out.print("El guanyador de la partida és ");
+                System.out.println(nomA);
 
             }
             else if(r== RESULTAT.GUANYADOR_B){
-                System.out.println("El guanyador de la partida és ");
+                System.out.print("El guanyador de la partida és ");
+                System.out.println(nomB);
+
             }
         }
-    public static int demenar (String missatge, Scanner input){
+
+        public static int demenar (String missatge, Scanner input){
         System.out.print(missatge);
         return input.nextInt();
     }
