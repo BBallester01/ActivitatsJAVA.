@@ -185,10 +185,6 @@ public class tresEnRallaMillorat { //M1,M3,M5,M6, Millora Visual
 
             }
         }
+    }
 
-        public static int demenar (String missatge, Scanner input){
-        System.out.print(missatge);
-        return input.nextInt();
-    }
-    }
 
